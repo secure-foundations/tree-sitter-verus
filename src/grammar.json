@@ -6897,6 +6897,15 @@
               {
                 "type": "SYMBOL",
                 "name": "_reserved_identifier"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "proof"
+                },
+                "named": true,
+                "value": "identifier"
               }
             ]
           }
