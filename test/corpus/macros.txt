@@ -273,3 +273,55 @@ macro_rules! empty [
     (macro_rule
       left: (token_tree_pattern)
       right: (token_tree))))
+
+================================================================================
+Verus proof macro and proof block
+================================================================================
+
+fn value(v: usize) -> usize {
+    proof! { assert(v == v); }
+    proof { assert(v == v); }
+    vstd::prelude::proof! { assert(v == v); }
+    v
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration_with_attrs
+    (function_item
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (primitive_type)))
+      (named_return_type
+        (primitive_type))
+      (block
+        (declaration_with_attrs
+          (macro_invocation
+            (identifier)
+            (token_tree
+              (token_tree
+                (identifier)
+                (identifier)))))
+        (expression_statement
+          (proof_block
+            (block
+              (expression_statement
+                (assert_expression
+                  (binary_expression
+                    (identifier)
+                    (identifier)))))))
+        (declaration_with_attrs
+          (macro_invocation
+            (scoped_identifier
+              (scoped_identifier
+                (identifier)
+                (identifier))
+              (identifier))
+            (token_tree
+              (token_tree
+                (identifier)
+                (identifier)))))
+        (identifier)))))
